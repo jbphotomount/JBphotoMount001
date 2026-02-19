@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JB Photo Mounts | Professional Mounting & Framing Nairobi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --jb-red: #e11d48;
+            --jb-white: #ffffff;
+            --jb-black: #000000;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--jb-white);
+            color: var(--jb-black);
+            overflow-x: hidden;
+        }
+
+        .bg-jb-red { background-color: var(--jb-red); }
+        .text-jb-red { color: var(--jb-red); }
+        .border-jb-red { border-color: var(--jb-red); }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: var(--jb-red); border-radius: 10px; }
+
+        .nav-link {
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: var(--jb-red);
+            transition: width 0.3s;
+        }
+        .nav-link:hover::after { width: 100%; }
+
+        .btn-primary {
+            background-color: var(--jb-red);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.375rem;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .card {
+            border: 1px solid #eee;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #25d366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: transform 0.3s;
+        }
+        .whatsapp-float:hover { transform: scale(1.1); }
+
+        .page-section { display: none; }
+        .page-section.active { display: block; animation: fadeIn 0.5s ease-in-out; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Portfolio Masonry */
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .order-status-pending { color: #f59e0b; background: #fef3c7; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; }
+        .order-status-processing { color: #3b82f6; background: #dbeafe; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; }
+        .order-status-completed { color: #10b981; background: #d1fae5; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; }
+        .order-status-cancelled { color: #ef4444; background: #fee2e2; padding: 2px 8px; border-radius: 12px; font-size: 0.75rem; }
+    </style>
+</head>
+<body>
+
+    <!-- TOP BAR -->
+    <div class="bg-black text-white py-2 px-4 text-xs md:text-sm flex justify-between items-center">
+        <div class="flex gap-4">
+            <span><i class="fas fa-phone mr-2"></i> 0726954091</span>
+            <span class="hidden md:inline"><i class="fas fa-map-marker-alt mr-2"></i> Nairobi, Kenya</span>
+        </div>
+        <div class="flex gap-4 items-center">
+            <a href="https://wa.me/254726954091" target="_blank" class="hover:text-jb-red"><i class="fab fa-whatsapp"></i> Chat Now</a>
+            <a href="#" onclick="showPage('admin')" class="hover:text-jb-red"><i class="fas fa-user-lock"></i> Admin</a>
+        </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="bg-white sticky top-0 z-50 shadow-sm border-b border-gray-100">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center cursor-pointer" onclick="showPage('index')">
+                <div id="site-logo-container">
+                    <h1 class="text-2xl font-black tracking-tighter" id="site-name">JB PHOTO MOUNTS</h1>
+                </div>
+            </div>
+            
+            <!-- Desktop Menu -->
+            <div class="hidden lg:flex gap-8 font-medium text-sm uppercase tracking-wider">
+                <a href="javascript:void(0)" onclick="showPage('index')" class="nav-link">Home</a>
+                <a href="javascript:void(0)" onclick="showPage('about')" class="nav-link">About</a>
+                <a href="javascript:void(0)" onclick="showPage('services')" class="nav-link">Services</a>
+                <a href="javascript:void(0)" onclick="showPage('portfolio')" class="nav-link">Portfolio</a>
+                <a href="javascript:void(0)" onclick="showPage('pricing')" class="nav-link">Pricing</a>
+                <a href="javascript:void(0)" onclick="showPage('contact')" class="nav-link">Contact</a>
+            </div>
+
+            <div class="flex gap-4 items-center">
+                <a href="javascript:void(0)" onclick="showPage('order')" class="btn-primary hidden sm:block">ORDER ONLINE</a>
+                <button class="lg:hidden text-2xl" onclick="toggleMobileMenu()"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-100 p-4 flex flex-col gap-4 shadow-xl">
+            <a href="javascript:void(0)" onclick="showPage('index')" class="font-bold">Home</a>
+            <a href="javascript:void(0)" onclick="showPage('about')">About</a>
+            <a href="javascript:void(0)" onclick="showPage('services')">Services</a>
+            <a href="javascript:void(0)" onclick="showPage('portfolio')">Portfolio</a>
+            <a href="javascript:void(0)" onclick="showPage('pricing')">Pricing</a>
+            <a href="javascript:void(0)" onclick="showPage('order')">Place Order</a>
+            <a href="javascript:void(0)" onclick="showPage('contact')">Contact</a>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT AREA -->
+    <main id="page-content">
+        
+        <!-- PAGE: INDEX -->
+        <section id="page-index" class="page-section active">
+            <!-- Hero -->
+            <div class="relative bg-black text-white py-20 lg:py-32 overflow-hidden">
+                <div class="container mx-auto px-4 relative z-10">
+                    <div class="max-w-2xl">
+                        <span class="text-jb-red font-bold uppercase tracking-widest mb-4 block">Premium Quality Mounts</span>
+                        <h2 class="text-5xl lg:text-7xl font-black mb-6 leading-tight">PRESERVE YOUR MEMORIES IN STYLE.</h2>
+                        <p class="text-lg text-gray-300 mb-8">Professional photo mounting and framing services based in Nairobi. We deliver high-quality, durable, and elegant mounts countrywide across Kenya.</p>
+                        <div class="flex flex-wrap gap-4">
+                            <button onclick="showPage('order')" class="btn-primary text-lg px-10">Order Now</button>
+                            <button onclick="showPage('portfolio')" class="border-2 border-white px-10 py-3 rounded font-bold hover:bg-white hover:text-black transition">View Portfolio</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="absolute top-0 right-0 w-1/2 h-full bg-gray-900 opacity-50 hidden lg:block">
+                     <!-- SVG Decor -->
+                     <svg class="h-full w-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                        <polygon points="100,0 0,0 100,100" fill="#e11d48" fill-opacity="0.1"/>
+                     </svg>
+                </div>
+            </div>
+
+            <!-- Features -->
+            <div class="py-20 bg-white">
+                <div class="container mx-auto px-4 grid md:grid-cols-3 gap-12">
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-jb-red text-white rounded-full flex items-center justify-center mx-auto mb-6 text-2xl">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Countrywide Delivery</h3>
+                        <p class="text-gray-600">No matter where you are in Kenya, we ensure your photo mounts reach you safely and on time.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-jb-red text-white rounded-full flex items-center justify-center mx-auto mb-6 text-2xl">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Premium Quality</h3>
+                        <p class="text-gray-600">We use high-grade materials that resist fading and protect your photos for decades.</p>
+                    </div>
+                    <div class="text-center">
+                        <div class="w-16 h-16 bg-jb-red text-white rounded-full flex items-center justify-center mx-auto mb-6 text-2xl">
+                            <i class="fas fa-palette"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-3">Custom Designs</h3>
+                        <p class="text-gray-600">Get bespoke mounting solutions tailored to your specific size and aesthetic requirements.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Section -->
+            <div class="bg-gray-50 py-16">
+                <div class="container mx-auto px-4 text-center">
+                    <h2 class="text-3xl font-black mb-4">READY TO TRANSFORM YOUR WALLS?</h2>
+                    <p class="mb-8 text-gray-600 max-w-xl mx-auto">Join hundreds of satisfied customers in Nairobi and beyond. High-quality mounting starts here.</p>
+                    <a href="https://wa.me/254726954091" target="_blank" class="btn-primary flex items-center gap-2 mx-auto w-max">
+                        <i class="fab fa-whatsapp text-xl"></i> Chat on WhatsApp
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE: ABOUT -->
+        <section id="page-about" class="page-section">
+            <div class="bg-black text-white py-16 text-center">
+                <h2 class="text-4xl font-black">ABOUT JB PHOTO MOUNTS</h2>
+            </div>
+            <div class="container mx-auto px-4 py-20">
+                <div class="grid lg:grid-cols-2 gap-16 items-center">
+                    <div>
+                        <div class="h-96 bg-gray-200 rounded-lg flex items-center justify-center border-4 border-jb-red">
+                            <i class="fas fa-camera text-9xl text-gray-400"></i>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-3xl font-bold mb-6">Nairobi's Leading Mounting Experts</h3>
+                        <div id="about-content" class="text-gray-700 leading-relaxed space-y-4">
+                            <p>JB Photo Mounts began with a simple mission: to provide professional, durable, and high-quality photo mounting services to Kenyans who value their memories.</p>
+                            <p>Located in the heart of Nairobi, we have expanded our reach to serve customers nationwide, from Mombasa to Kisumu. Our team of skilled craftsmen uses state-of-the-art equipment to ensure every piece meets our rigorous quality standards.</p>
+                            <p>Whether it's a single family portrait or a bulk order for an art exhibition, we handle every project with the same level of care and precision.</p>
+                        </div>
+                        <div class="mt-8 grid grid-cols-2 gap-4">
+                            <div class="p-4 border-l-4 border-jb-red bg-gray-50">
+                                <span class="block text-2xl font-black">5000+</span>
+                                <span class="text-sm text-gray-600">Mounts Delivered</span>
+                            </div>
+                            <div class="p-4 border-l-4 border-jb-red bg-gray-50">
+                                <span class="block text-2xl font-black">100%</span>
+                                <span class="text-sm text-gray-600">Client Satisfaction</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE: SERVICES -->
+        <section id="page-services" class="page-section">
+            <div class="bg-black text-white py-16 text-center">
+                <h2 class="text-4xl font-black uppercase">Our Services</h2>
+            </div>
+            <div class="container mx-auto px-4 py-20 grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="card p-8 bg-white">
+                    <i class="fas fa-layer-group text-4xl text-jb-red mb-6"></i>
+                    <h3 class="text-xl font-bold mb-4">Standard Mounting</h3>
+                    <p class="text-gray-600 mb-6">Classic mounting solutions for standard photo sizes (A4, A3, A2). Perfect for home decor and office displays.</p>
+                    <ul class="text-sm space-y-2 mb-6">
+                        <li><i class="fas fa-check text-jb-red mr-2"></i> Durable MDF Backing</li>
+                        <li><i class="fas fa-check text-jb-red mr-2"></i> UV Protected Finish</li>
+                        <li><i class="fas fa-check text-jb-red mr-2"></i> Ready to Hang</li>
+                    </ul>
+                </div>
+                <div class="card p-8 bg-white border-2 border-jb-red">
+                    <i class="fas fa-expand-arrows-alt text-4xl text-jb-red mb-6"></i>
+                    <h3 class="text-xl font-bold mb-4">Custom Sizing</h3>
+                    <p class="text-gray-600 mb-6">Have a unique space? We create custom-sized mounts tailored specifically to your dimensions.</p>
+                    <ul class="text-sm space-y-2 mb-6">
+                        <li><i class="fas fa-check text-jb-red mr-2"></i> Bespoke Dimensions</li>
+                        <li><i class="fas fa-check text-jb-red mr-2"></i> Specialized Frames</li>
+                        <li><i class="fas fa-check text-jb-red mr-2"></i> Expert Consultation</li>
+                    </ul>
+                </div>
+                <div class="card p-8 bg-white">
+                    <i class="fas fa-images text-4xl text-jb-red mb-6"></i>
+                    <h3 class="text-xl font-bold mb-4">Canvas Transfers</h3>
+                    <p class="text-gray-600 mb-6">Turn your high-resolution photos into museum-quality canvas wraps that add texture and depth.</p>
+                    <ul class="text-sm space-y-2 mb-6">
+                        <li><i class="fas fa-check text-jb-red mr-2"></i> High-Grade Canvas</li>
+                        <li><i class="fas fa-check text-jb-red mr-2"></i> Wrap-around edges</li>
+                        <li><i class="fas fa-check text-jb-red mr-2"></i> Lightweight & Durable</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE: PORTFOLIO -->
+        <section id="page-portfolio" class="page-section">
+            <div class="bg-black text-white py-16 text-center">
+                <h2 class="text-4xl font-black uppercase">Portfolio</h2>
+                <p class="text-gray-400 mt-2">See our latest works delivered across Kenya</p>
+            </div>
+            <div class="container mx-auto px-4 py-12">
+                <div class="flex justify-center gap-4 mb-12 flex-wrap">
+                    <button class="px-6 py-2 bg-jb-red text-white rounded-full font-bold">All Works</button>
+                    <button class="px-6 py-2 border border-gray-200 hover:border-jb-red rounded-full">Residential</button>
+                    <button class="px-6 py-2 border border-gray-200 hover:border-jb-red rounded-full">Commercial</button>
+                    <button class="px-6 py-2 border border-gray-200 hover:border-jb-red rounded-full">Custom</button>
+                </div>
+                <div id="portfolio-display" class="portfolio-grid">
+                    <!-- Dynamic Portfolio Items -->
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE: PRICING -->
+        <section id="page-pricing" class="page-section">
+            <div class="bg-black text-white py-16 text-center">
+                <h2 class="text-4xl font-black uppercase">Pricing Guide</h2>
+            </div>
+            <div class="container mx-auto px-4 py-20 overflow-x-auto">
+                <table class="w-full border-collapse">
+                    <thead>
+                        <tr class="bg-gray-100 text-left">
+                            <th class="p-4 border">Mount Size</th>
+                            <th class="p-4 border">Description</th>
+                            <th class="p-4 border text-jb-red">Price (KSH)</th>
+                            <th class="p-4 border">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="pricing-table-body">
+                        <!-- Dynamic Pricing -->
+                        <tr>
+                            <td class="p-4 border font-bold">A4 (8" x 12")</td>
+                            <td class="p-4 border text-gray-600">Standard office/home size</td>
+                            <td class="p-4 border font-bold">1,500</td>
+                            <td class="p-4 border"><button onclick="showPage('order')" class="text-jb-red font-bold underline">Order</button></td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 border font-bold">A3 (12" x 16")</td>
+                            <td class="p-4 border text-gray-600">Great for portraits</td>
+                            <td class="p-4 border font-bold">2,800</td>
+                            <td class="p-4 border"><button onclick="showPage('order')" class="text-jb-red font-bold underline">Order</button></td>
+                        </tr>
+                        <tr>
+                            <td class="p-4 border font-bold">A2 (16" x 24")</td>
+                            <td class="p-4 border text-gray-600">Impactful wall display</td>
+                            <td class="p-4 border font-bold">4,500</td>
+                            <td class="p-4 border"><button onclick="showPage('order')" class="text-jb-red font-bold underline">Order</button></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="mt-12 p-6 bg-gray-50 border-l-4 border-jb-red">
+                    <h4 class="font-bold mb-2 uppercase">Custom Sizing?</h4>
+                    <p>Prices for custom mounts are calculated based on surface area and materials. <a href="https://wa.me/254726954091" class="text-jb-red font-bold underline">Contact us on WhatsApp</a> for a quick quote.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE: ORDER FORM -->
+        <section id="page-order" class="page-section">
+            <div class="bg-black text-white py-16 text-center">
+                <h2 class="text-4xl font-black uppercase">Place Your Order</h2>
+            </div>
+            <div class="container mx-auto px-4 py-20 max-w-4xl">
+                <form id="order-form" class="grid md:grid-cols-2 gap-8 bg-white p-8 shadow-xl border border-gray-100 rounded-lg">
+                    <div class="space-y-6">
+                        <h3 class="text-xl font-bold border-b pb-2">1. Product Details</h3>
+                        <div>
+                            <label class="block text-sm font-bold mb-2 uppercase">Select Size</label>
+                            <select id="order-size" class="w-full p-3 border rounded focus:ring-2 focus:ring-jb-red outline-none" required>
+                                <option value="A4">A4 (KSH 1,500)</option>
+                                <option value="A3">A3 (KSH 2,800)</option>
+                                <option value="A2">A2 (KSH 4,500)</option>
+                                <option value="Custom">Custom Size (Contact for Price)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-2 uppercase">Upload Image</label>
+                            <input type="file" id="order-image" class="w-full p-2 border rounded" accept="image/*" required>
+                            <p class="text-xs text-gray-500 mt-1">High resolution images recommended (.jpg, .png)</p>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-2 uppercase">Additional Notes</label>
+                            <textarea id="order-notes" rows="3" class="w-full p-3 border rounded focus:ring-2 focus:ring-jb-red outline-none" placeholder="Frame color, special instructions..."></textarea>
+                        </div>
+                    </div>
+                    <div class="space-y-6">
+                        <h3 class="text-xl font-bold border-b pb-2">2. Delivery Details</h3>
+                        <div>
+                            <label class="block text-sm font-bold mb-2 uppercase">Full Name</label>
+                            <input type="text" id="order-name" class="w-full p-3 border rounded focus:ring-2 focus:ring-jb-red outline-none" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-2 uppercase">Phone Number (WhatsApp)</label>
+                            <input type="tel" id="order-phone" class="w-full p-3 border rounded focus:ring-2 focus:ring-jb-red outline-none" placeholder="07XXXXXXXX" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold mb-2 uppercase">Delivery Address / Town</label>
+                            <input type="text" id="order-address" class="w-full p-3 border rounded focus:ring-2 focus:ring-jb-red outline-none" placeholder="e.g. Westlands, Nairobi or Nakuru Town" required>
+                        </div>
+                        <button type="submit" class="w-full bg-jb-red text-white py-4 rounded font-bold text-lg hover:bg-black transition flex items-center justify-center gap-2">
+                            SUBMIT ORDER <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- PAGE: CONTACT -->
+        <section id="page-contact" class="page-section">
+            <div class="bg-black text-white py-16 text-center">
+                <h2 class="text-4xl font-black uppercase">Contact Us</h2>
+            </div>
+            <div class="container mx-auto px-4 py-20 grid lg:grid-cols-2 gap-16">
+                <div>
+                    <h3 class="text-2xl font-black mb-8">GET IN TOUCH</h3>
+                    <div class="space-y-8">
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 bg-jb-red text-white flex items-center justify-center rounded shrink-0">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Location</h4>
+                                <p class="text-gray-600">Nairobi, Kenya (Delivering Countrywide)</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 bg-jb-red text-white flex items-center justify-center rounded shrink-0">
+                                <i class="fas fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Call / WhatsApp</h4>
+                                <p class="text-gray-600">0726954091</p>
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="w-12 h-12 bg-jb-red text-white flex items-center justify-center rounded shrink-0">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Email</h4>
+                                <p class="text-gray-600">info@jbphotomounts.com</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-12">
+                        <h4 class="font-bold mb-4 uppercase">Follow Us</h4>
+                        <div class="flex gap-4">
+                            <a href="#" class="w-10 h-10 bg-black text-white flex items-center justify-center rounded hover:bg-jb-red transition"><i class="fab fa-tiktok"></i></a>
+                            <a href="#" class="w-10 h-10 bg-black text-white flex items-center justify-center rounded hover:bg-jb-red transition"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="w-10 h-10 bg-black text-white flex items-center justify-center rounded hover:bg-jb-red transition"><i class="fab fa-facebook-f"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <div class="bg-gray-100 p-8 rounded-lg">
+                        <h3 class="text-xl font-bold mb-6">Send a Message</h3>
+                        <form class="space-y-4">
+                            <input type="text" placeholder="Your Name" class="w-full p-3 border rounded outline-none focus:ring-1 focus:ring-jb-red">
+                            <input type="email" placeholder="Email Address" class="w-full p-3 border rounded outline-none focus:ring-1 focus:ring-jb-red">
+                            <textarea rows="5" placeholder="Message" class="w-full p-3 border rounded outline-none focus:ring-1 focus:ring-jb-red"></textarea>
+                            <button type="button" class="btn-primary w-full">Send Message</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE: ADMIN LOGIN -->
+        <section id="page-admin" class="page-section">
+            <div class="min-h-[70vh] flex items-center justify-center px-4">
+                <div class="w-full max-w-md bg-white p-8 shadow-2xl border border-gray-100 rounded-lg">
+                    <div class="text-center mb-8">
+                        <h2 class="text-2xl font-black">ADMIN ACCESS</h2>
+                        <p class="text-gray-500">Secure Management Portal</p>
+                    </div>
+                    <form id="admin-login-form" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase mb-1">Email Address</label>
+                            <input type="email" id="login-email" class="w-full p-3 border rounded outline-none focus:ring-1 focus:ring-jb-red" required>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase mb-1">Password</label>
+                            <input type="password" id="login-password" class="w-full p-3 border rounded outline-none focus:ring-1 focus:ring-jb-red" required>
+                        </div>
+                        <button type="submit" class="btn-primary w-full py-4 text-lg">Login to Dashboard</button>
+                    </form>
+                    <p class="text-center mt-6 text-xs text-gray-400">Restricted access for JB Photo Mounts administrators only.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE: ADMIN DASHBOARD -->
+        <section id="page-dashboard" class="page-section bg-gray-50 min-h-screen">
+            <div class="bg-black text-white px-4 py-4 flex justify-between items-center">
+                <h2 class="font-bold">ADMIN PANEL</h2>
+                <div class="flex gap-4 items-center">
+                    <span id="admin-display-name" class="text-xs uppercase opacity-75">Admin</span>
+                    <button onclick="logout()" class="bg-jb-red px-3 py-1 rounded text-xs font-bold">LOGOUT</button>
+                </div>
+            </div>
+            
+            <div class="container mx-auto px-4 py-8 grid lg:grid-cols-4 gap-8">
+                <!-- Sidebar -->
+                <div class="lg:col-span-1 space-y-2">
+                    <button onclick="setDashboardTab('orders')" class="w-full text-left p-3 rounded font-bold hover:bg-white dash-tab-btn" id="tab-orders">Orders <span id="count-orders" class="float-right bg-jb-red text-white px-2 rounded-full text-xs">0</span></button>
+                    <button onclick="setDashboardTab('portfolio')" class="w-full text-left p-3 rounded font-bold hover:bg-white dash-tab-btn" id="tab-portfolio">Portfolio</button>
+                    <button onclick="setDashboardTab('products')" class="w-full text-left p-3 rounded font-bold hover:bg-white dash-tab-btn" id="tab-products">Products/Pricing</button>
+                    <button onclick="setDashboardTab('site')" class="w-full text-left p-3 rounded font-bold hover:bg-white dash-tab-btn" id="tab-site">Site Settings</button>
+                </div>
+
+                <!-- Main Work Area -->
+                <div class="lg:col-span-3 bg-white p-6 rounded-lg shadow-sm min-h-[500px]">
+                    
+                    <!-- TAB: ORDERS -->
+                    <div id="dash-section-orders" class="dash-section hidden">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-xl font-black">CUSTOMER ORDERS</h3>
+                            <button onclick="clearAllOrders()" class="text-xs text-red-500 hover:underline">Clear History</button>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-sm">
+                                <thead>
+                                    <tr class="bg-gray-100 text-left">
+                                        <th class="p-3 border">Date</th>
+                                        <th class="p-3 border">Customer</th>
+                                        <th class="p-3 border">Size</th>
+                                        <th class="p-3 border">Image</th>
+                                        <th class="p-3 border">Status</th>
+                                        <th class="p-3 border">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="orders-list">
+                                    <!-- Dynamic -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- TAB: PORTFOLIO MGT -->
+                    <div id="dash-section-portfolio" class="dash-section hidden">
+                        <div class="flex justify-between items-center mb-6">
+                            <h3 class="text-xl font-black">MANAGE PORTFOLIO</h3>
+                            <button onclick="openModal('portfolio')" class="bg-black text-white px-4 py-2 rounded text-xs">+ Add Item</button>
+                        </div>
+                        <div id="admin-portfolio-list" class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <!-- Dynamic -->
+                        </div>
+                    </div>
+
+                    <!-- TAB: SITE SETTINGS -->
+                    <div id="dash-section-site" class="dash-section hidden">
+                        <h3 class="text-xl font-black mb-6">SITE SETTINGS</h3>
+                        <div class="grid md:grid-cols-2 gap-8">
+                            <div class="space-y-4">
+                                <div>
+                                    <label class="block text-xs font-bold mb-1">Website Name</label>
+                                    <input type="text" id="setting-site-name" class="w-full p-2 border rounded">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold mb-1">WhatsApp Number</label>
+                                    <input type="text" id="setting-phone" class="w-full p-2 border rounded">
+                                </div>
+                                <button onclick="saveSiteSettings()" class="btn-primary w-full">Save Branding</button>
+                            </div>
+                            <div class="space-y-4 p-4 bg-gray-50 border rounded">
+                                <h4 class="font-bold">Change Password</h4>
+                                <input type="password" id="new-pass" placeholder="New Password" class="w-full p-2 border rounded">
+                                <button onclick="updatePassword()" class="w-full bg-black text-white py-2 rounded">Update Security</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB: PRODUCTS -->
+                    <div id="dash-section-products" class="dash-section hidden">
+                        <h3 class="text-xl font-black mb-6">PRODUCTS & PRICING</h3>
+                        <p class="text-sm text-gray-500 mb-4">Add new standard mounting sizes to the pricing table.</p>
+                        <div class="grid md:grid-cols-3 gap-4 mb-8">
+                            <input type="text" id="prod-name" placeholder="Size (e.g. A1)" class="p-2 border rounded text-sm">
+                            <input type="number" id="prod-price" placeholder="Price KSH" class="p-2 border rounded text-sm">
+                            <button onclick="addProduct()" class="bg-jb-red text-white font-bold rounded">Add Product</button>
+                        </div>
+                        <div id="admin-products-list" class="space-y-2">
+                            <!-- Dynamic -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-black text-white pt-20 pb-10">
+        <div class="container mx-auto px-4 grid md:grid-cols-4 gap-12">
+            <div class="md:col-span-2">
+                <h2 class="text-2xl font-black mb-6">JB PHOTO MOUNTS</h2>
+                <p class="text-gray-400 mb-8 max-w-sm">Nairobi's premier destination for professional photo mounting and framing. Quality that speaks for itself, delivered to your doorstep.</p>
+                <div class="flex gap-4">
+                    <a href="#" class="text-2xl hover:text-jb-red"><i class="fab fa-tiktok"></i></a>
+                    <a href="https://wa.me/254726954091" target="_blank" class="text-2xl hover:text-jb-red"><i class="fab fa-whatsapp"></i></a>
+                    <a href="#" class="text-2xl hover:text-jb-red"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 text-jb-red uppercase tracking-widest">Quick Links</h4>
+                <ul class="space-y-4 text-gray-400">
+                    <li><a href="javascript:void(0)" onclick="showPage('index')">Home</a></li>
+                    <li><a href="javascript:void(0)" onclick="showPage('portfolio')">Portfolio</a></li>
+                    <li><a href="javascript:void(0)" onclick="showPage('pricing')">Pricing</a></li>
+                    <li><a href="javascript:void(0)" onclick="showPage('order')">Order Form</a></li>
+                    <li><a href="javascript:void(0)" onclick="showPage('contact')">Contact Us</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-6 text-jb-red uppercase tracking-widest">Support</h4>
+                <ul class="space-y-4 text-gray-400">
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Delivery Info</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="container mx-auto px-4 mt-20 pt-8 border-t border-gray-800 text-center text-gray-500 text-sm">
+            <p>&copy; 2024 JB Photo Mounts. All Rights Reserved. Designed in Nairobi.</p>
+        </div>
+    </footer>
+
+    <!-- MODAL SYSTEM -->
+    <div id="modal-backdrop" class="fixed inset-0 bg-black bg-opacity-80 z-[2000] hidden flex items-center justify-center p-4">
+        <div id="modal-content" class="bg-white max-w-lg w-full rounded-lg overflow-hidden p-6 relative">
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-2xl">&times;</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- WHATSAPP FLOATING -->
+    <a href="https://wa.me/254726954091" target="_blank" class="whatsapp-float">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- SCRIPTS -->
+    <script>
+        // DATA INITIALIZATION
+        let state = {
+            orders: JSON.parse(localStorage.getItem('jb_orders')) || [],
+            portfolio: JSON.parse(localStorage.getItem('jb_portfolio')) || [
+                { id: 1, title: 'Living Room Gallery', category: 'Residential', image: 'https://images.unsplash.com/photo-1513519245088-0e12902e5a38?auto=format&fit=crop&q=80&w=800' },
+                { id: 2, title: 'Office Feature Wall', category: 'Commercial', image: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=800' }
+            ],
+            products: JSON.parse(localStorage.getItem('jb_products')) || [
+                { id: 1, name: 'A4 (8" x 12")', price: 1500, desc: 'Standard office/home size' },
+                { id: 2, name: 'A3 (12" x 16")', price: 2800, desc: 'Great for portraits' },
+                { id: 3, name: 'A2 (16" x 24")', price: 4500, desc: 'Impactful wall display' }
+            ],
+            settings: JSON.parse(localStorage.getItem('jb_settings')) || {
+                siteName: 'JB PHOTO MOUNTS',
+                phone: '0726954091',
+                about: 'JB Photo Mounts began with a simple mission: to provide professional, durable, and high-quality photo mounting services to Kenyans who value their memories.'
+            },
+            admin: JSON.parse(localStorage.getItem('jb_admin')) || { email: 'admin@jbphotomounts.com', password: 'JBAdmin123' },
+            currentUser: sessionStorage.getItem('jb_auth') || null
+        };
+
+        // NAVIGATION LOGIC
+        function showPage(pageId) {
+            // Guard dashboard
+            if (pageId === 'dashboard' && !state.currentUser) {
+                showPage('admin');
+                return;
+            }
+
+            document.querySelectorAll('.page-section').forEach(p => p.classList.remove('active'));
+            const target = document.getElementById(`page-${pageId}`);
+            if (target) {
+                target.classList.add('active');
+                window.scrollTo(0, 0);
+            }
+            
+            // Close mobile menu
+            document.getElementById('mobile-menu').classList.add('hidden');
+
+            // Render specific page components
+            if (pageId === 'portfolio') renderPortfolio();
+            if (pageId === 'pricing') renderPricing();
+            if (pageId === 'dashboard') renderDashboard();
+        }
+
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        // PERSISTENCE HELPER
+        function saveState() {
+            localStorage.setItem('jb_orders', JSON.stringify(state.orders));
+            localStorage.setItem('jb_portfolio', JSON.stringify(state.portfolio));
+            localStorage.setItem('jb_products', JSON.stringify(state.products));
+            localStorage.setItem('jb_settings', JSON.stringify(state.settings));
+            localStorage.setItem('jb_admin', JSON.stringify(state.admin));
+        }
+
+        // PAGE: PORTFOLIO RENDERING
+        function renderPortfolio() {
+            const container = document.getElementById('portfolio-display');
+            container.innerHTML = state.portfolio.map(item => `
+                <div class="card overflow-hidden group cursor-pointer" onclick="viewImage('${item.image}')">
+                    <div class="h-64 overflow-hidden relative">
+                        <img src="${item.image}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                        <div class="absolute inset-0 bg-jb-red bg-opacity-0 group-hover:bg-opacity-40 transition flex items-center justify-center opacity-0 group-hover:opacity-100">
+                            <i class="fas fa-search-plus text-white text-3xl"></i>
+                        </div>
+                    </div>
+                    <div class="p-4">
+                        <span class="text-xs text-jb-red font-bold uppercase">${item.category}</span>
+                        <h4 class="font-bold text-lg">${item.title}</h4>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function viewImage(url) {
+            openModal('view', url);
+        }
+
+        // PAGE: PRICING RENDERING
+        function renderPricing() {
+            const table = document.getElementById('pricing-table-body');
+            table.innerHTML = state.products.map(p => `
+                <tr>
+                    <td class="p-4 border font-bold">${p.name}</td>
+                    <td class="p-4 border text-gray-600">${p.desc || 'Quality mounting'}</td>
+                    <td class="p-4 border font-bold text-jb-red">${p.price.toLocaleString()}</td>
+                    <td class="p-4 border"><button onclick="showPage('order')" class="text-jb-red font-bold underline">Order</button></td>
+                </tr>
+            `).join('');
+
+            // Also update order select
+            const select = document.getElementById('order-size');
+            if(select) {
+                select.innerHTML = state.products.map(p => `<option value="${p.name}">${p.name} (KSH ${p.price.toLocaleString()})</option>`).join('') + 
+                                  '<option value="Custom">Custom Size (Contact for Price)</option>';
+            }
+        }
+
+        // ORDER FORM SUBMISSION
+        document.getElementById('order-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const fileInput = document.getElementById('order-image');
+            const file = fileInput.files[0];
+            const reader = new FileReader();
+
+            reader.onload = function(event) {
+                const order = {
+                    id: Date.now(),
+                    date: new Date().toLocaleDateString(),
+                    name: document.getElementById('order-name').value,
+                    phone: document.getElementById('order-phone').value,
+                    address: document.getElementById('order-address').value,
+                    size: document.getElementById('order-size').value,
+                    notes: document.getElementById('order-notes').value,
+                    image: event.target.result,
+                    status: 'Pending'
+                };
+
+                state.orders.unshift(order);
+                saveState();
+                
+                alert("Order submitted successfully! We will contact you on WhatsApp shortly.");
+                document.getElementById('order-form').reset();
+                showPage('index');
+            };
+
+            if (file) reader.readAsDataURL(file);
+        });
+
+        // ADMIN LOGIN
+        document.getElementById('admin-login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const pass = document.getElementById('login-password').value;
+
+            if (email === state.admin.email && pass === state.admin.password) {
+                sessionStorage.setItem('jb_auth', 'true');
+                state.currentUser = 'true';
+                showPage('dashboard');
+            } else {
+                alert("Invalid credentials.");
+            }
+        });
+
+        function logout() {
+            sessionStorage.removeItem('jb_auth');
+            state.currentUser = null;
+            showPage('index');
+        }
+
+        // DASHBOARD TABBING
+        function setDashboardTab(tab) {
+            document.querySelectorAll('.dash-section').forEach(s => s.classList.add('hidden'));
+            document.querySelectorAll('.dash-tab-btn').forEach(b => b.classList.remove('bg-white'));
+            
+            document.getElementById(`dash-section-${tab}`).classList.remove('hidden');
+            document.getElementById(`tab-${tab}`).classList.add('bg-white');
+
+            if (tab === 'orders') renderAdminOrders();
+            if (tab === 'portfolio') renderAdminPortfolio();
+            if (tab === 'products') renderAdminProducts();
+            if (tab === 'site') {
+                document.getElementById('setting-site-name').value = state.settings.siteName;
+                document.getElementById('setting-phone').value = state.settings.phone;
+            }
+        }
+
+        function renderAdminOrders() {
+            const list = document.getElementById('orders-list');
+            document.getElementById('count-orders').innerText = state.orders.length;
+            
+            list.innerHTML = state.orders.map(o => `
+                <tr class="hover:bg-gray-50">
+                    <td class="p-3 border text-xs">${o.date}</td>
+                    <td class="p-3 border font-bold">${o.name}<br><span class="text-xs font-normal text-gray-500">${o.phone}</span></td>
+                    <td class="p-3 border">${o.size}</td>
+                    <td class="p-3 border"><img src="${o.image}" class="h-10 w-10 object-cover rounded cursor-pointer" onclick="viewImage('${o.image}')"></td>
+                    <td class="p-3 border"><span class="order-status-${o.status.toLowerCase()}">${o.status}</span></td>
+                    <td class="p-3 border">
+                        <select onchange="updateOrderStatus(${o.id}, this.value)" class="text-xs border p-1 rounded">
+                            <option value="Pending" ${o.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                            <option value="Processing" ${o.status === 'Processing' ? 'selected' : ''}>Processing</option>
+                            <option value="Completed" ${o.status === 'Completed' ? 'selected' : ''}>Completed</option>
+                            <option value="Cancelled" ${o.status === 'Cancelled' ? 'selected' : ''}>Cancelled</option>
+                        </select>
+                        <button onclick="deleteOrder(${o.id})" class="text-red-500 ml-2"><i class="fas fa-trash"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function updateOrderStatus(id, status) {
+            const idx = state.orders.findIndex(o => o.id === id);
+            if (idx > -1) {
+                state.orders[idx].status = status;
+                saveState();
+                renderAdminOrders();
+            }
+        }
+
+        function deleteOrder(id) {
+            if(confirm('Delete this order?')) {
+                state.orders = state.orders.filter(o => o.id !== id);
+                saveState();
+                renderAdminOrders();
+            }
+        }
+
+        function renderAdminPortfolio() {
+            const list = document.getElementById('admin-portfolio-list');
+            list.innerHTML = state.portfolio.map(p => `
+                <div class="relative group border rounded p-2">
+                    <img src="${p.image}" class="h-32 w-full object-cover mb-2 rounded">
+                    <h5 class="text-xs font-bold truncate">${p.title}</h5>
+                    <button onclick="deletePortfolio(${p.id})" class="absolute top-0 right-0 bg-red-500 text-white p-1 rounded-bl"><i class="fas fa-times"></i></button>
+                </div>
+            `).join('');
+        }
+
+        function deletePortfolio(id) {
+            state.portfolio = state.portfolio.filter(p => p.id !== id);
+            saveState();
+            renderAdminPortfolio();
+        }
+
+        function renderAdminProducts() {
+            const list = document.getElementById('admin-products-list');
+            list.innerHTML = state.products.map(p => `
+                <div class="flex justify-between items-center p-3 border bg-gray-50 rounded">
+                    <div>
+                        <span class="font-bold">${p.name}</span>
+                        <span class="ml-4 text-jb-red font-bold">KSH ${p.price.toLocaleString()}</span>
+                    </div>
+                    <button onclick="deleteProduct(${p.id})" class="text-red-500"><i class="fas fa-trash"></i></button>
+                </div>
+            `).join('');
+        }
+
+        function addProduct() {
+            const name = document.getElementById('prod-name').value;
+            const price = parseInt(document.getElementById('prod-price').value);
+            if(name && price) {
+                state.products.push({ id: Date.now(), name, price });
+                saveState();
+                renderAdminProducts();
+                document.getElementById('prod-name').value = '';
+                document.getElementById('prod-price').value = '';
+            }
+        }
+
+        function deleteProduct(id) {
+            state.products = state.products.filter(p => p.id !== id);
+            saveState();
+            renderAdminProducts();
+        }
+
+        function updatePassword() {
+            const newPass = document.getElementById('new-pass').value;
+            if(newPass.length > 5) {
+                state.admin.password = newPass;
+                saveState();
+                alert("Security updated!");
+                document.getElementById('new-pass').value = '';
+            } else {
+                alert("Password too short.");
+            }
+        }
+
+        function saveSiteSettings() {
+            state.settings.siteName = document.getElementById('setting-site-name').value;
+            state.settings.phone = document.getElementById('setting-phone').value;
+            saveState();
+            applySiteBranding();
+            alert("Site settings saved!");
+        }
+
+        function applySiteBranding() {
+            document.getElementById('site-name').innerText = state.settings.siteName;
+        }
+
+        // MODAL SYSTEM HELPERS
+        function openModal(type, data) {
+            const body = document.getElementById('modal-body');
+            const backdrop = document.getElementById('modal-backdrop');
+            backdrop.classList.remove('hidden');
+
+            if (type === 'view') {
+                body.innerHTML = `<img src="${data}" class="w-full h-auto rounded">`;
+            } else if (type === 'portfolio') {
+                body.innerHTML = `
+                    <h3 class="font-bold mb-4">Add Portfolio Item</h3>
+                    <input type="text" id="p-title" placeholder="Item Title" class="w-full p-2 border mb-2">
+                    <select id="p-cat" class="w-full p-2 border mb-2">
+                        <option>Residential</option>
+                        <option>Commercial</option>
+                        <option>Custom</option>
+                    </select>
+                    <input type="file" id="p-img" class="w-full mb-4">
+                    <button onclick="savePortfolioItem()" class="btn-primary w-full">Upload & Save</button>
+                `;
+            }
+        }
+
+        function savePortfolioItem() {
+            const title = document.getElementById('p-title').value;
+            const category = document.getElementById('p-cat').value;
+            const file = document.getElementById('p-img').files[0];
+            const reader = new FileReader();
+
+            reader.onload = function(e) {
+                state.portfolio.unshift({
+                    id: Date.now(),
+                    title,
+                    category,
+                    image: e.target.result
+                });
+                saveState();
+                closeModal();
+                renderAdminPortfolio();
+            };
+            if(file) reader.readAsDataURL(file);
+        }
+
+        function closeModal() {
+            document.getElementById('modal-backdrop').classList.add('hidden');
+        }
+
+        function renderDashboard() {
+            setDashboardTab('orders');
+        }
+
+        function clearAllOrders() {
+            if(confirm('Wipe all order history?')) {
+                state.orders = [];
+                saveState();
+                renderAdminOrders();
+            }
+        }
+
+        // INIT
+        window.onload = function() {
+            applySiteBranding();
+            renderPortfolio();
+            renderPricing();
+            
+            // Check for return path or deep link
+            const path = window.location.hash.replace('#', '');
+            if(path) showPage(path);
+        }
+    </script>
+</body>
+</html>
